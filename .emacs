@@ -18,6 +18,7 @@
 
 (rc/require-theme 'gruber-darker)
 (rc/require 'markdown-mode)
+(rc/require 'ghostel)
 
 ;; 设置所有默认编码为 UTF-8
 (set-default-coding-systems 'utf-8)
@@ -49,7 +50,9 @@
         (progn
           (setq shell-file-name pwsh-path)
           ;; -Command 表示执行后面的字符串，我们加上设置输出编码的语句
-          (setq shell-command-switch "-Command")))))
+          (setq shell-command-switch "-Command"))))
+  ;; 给ghostel的shell设置成powershell
+  (setq ghostel-shell "pwsh"))
 
 (tool-bar-mode -1)
 (menu-bar-mode -1)
