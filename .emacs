@@ -4,8 +4,14 @@
 (setq package-archives '(("gnu"    . "https://mirrors.tuna.tsinghua.edu.cn/elpa/gnu/")
                          ("nongnu" . "https://mirrors.tuna.tsinghua.edu.cn/elpa/nongnu/")
                          ("melpa"  . "https://mirrors.tuna.tsinghua.edu.cn/elpa/melpa/")))
-
+;;添加ETAF包
+(require 'package)
+(add-to-list 'package-archives '("etaf" . "https://etaf.top/packages/"))
 (package-initialize)
+(package-refresh-contents)
+(package-install 'etaf-install)
+;; 安装etaf-md,用于预览Markdown文件
+(etaf-install-ensure '(etaf-md))
 
 (setq custom-file "~/.emacs.custom.el")
 
